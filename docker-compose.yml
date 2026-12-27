@@ -1,0 +1,180 @@
+
+services:
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+
+    container_name: stock_app
+
+    working_dir: /var/www/html
+
+    volumes:
+      - ./src:/var/www/html
+
+    ports:
+      - "8000:80"
+
+    cpus: 2.0
+    mem_limit: 1536m
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.4
+
+    container_name: stock_mysql
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: stock_simulator
+      # MYSQL_USER: root
+      # MYSQL_PASSWORD: root
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    cpus: 1.5
+    mem_limit: 3g
+
+    command:
+      - --innodb-buffer-pool-size=1G
+      - --max-connections=100
+      - --slow-query-log=ON
+      - --long-query-time=0.5
+
+    healthcheck:
+      test:
+        - CMD
+        - mysqladmin
+        - ping
+        - -h
+        - localhost
+        - -uroot
+        - -proot
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    container_name: stock_redis
+
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --maxmemory
+      - 384mb
+      - --maxmemory-policy
+      - allkeys-lru
+
+    ports:
+      - "6379:6379"
+
+    volumes:
+      - redis_data:/data
+
+    cpus: 0.5
+    mem_limit: 512m
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+
+    container_name: stock_phpmyadmin
+
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 32M
+
+    ports:
+      - "8080:80"
+
+    cpus: 0.5
+    mem_limit: 512m
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    restart: unless-stopped
+  # prometheus:
+  #   image: prom/prometheus:latest
+  #   container_name: stock_prometheus
+
+  #   volumes:
+  #     - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+  #     - prometheus_data:/prometheus
+
+  #   command:
+  #     - --config.file=/etc/prometheus/prometheus.yml
+  #     - --storage.tsdb.path=/prometheus
+  #     - --storage.tsdb.retention.time=7d
+
+  #   ports:
+  #     - "9090:9090"
+
+  #   cpus: 0.5
+  #   mem_limit: 512m
+
+  #   restart: unless-stopped
+
+  # grafana:
+  #   image: grafana/grafana:latest
+  #   container_name: stock_grafana
+
+  #   environment:
+  #     GF_SECURITY_ADMIN_USER: admin
+  #     GF_SECURITY_ADMIN_PASSWORD: admin
+
+  #   volumes:
+  #     - grafana_data:/var/lib/grafana
+
+  #   ports:
+  #     - "3000:3000"
+
+  #   cpus: 0.5
+  #   mem_limit: 512m
+
+  #   depends_on:
+  #     - prometheus
+
+  #   restart: unless-stopped
+
+  # jaeger:
+  #   image: jaegertracing/all-in-one:1.60
+  #   container_name: stock_jaeger
+
+  #   ports:
+  #     - "16686:16686"
+  #     - "4317:4317"
+  #     - "4318:4318"
+
+  #   cpus: 0.5
+  #   mem_limit: 512m
+
+  #   restart: unless-stopped
+
+volumes:
+  mysql_data:
+  redis_data:
+  prometheus_data:
+  grafana_data:

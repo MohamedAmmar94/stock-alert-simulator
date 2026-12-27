@@ -1,0 +1,32 @@
+Phase 1 — Baseline
+بدون تحسينات
+نعمل Implementation بسيط جداً:
+- Generate stock prices.
+- Generate users and subscriptions.
+- Query subscriptions عند كل Price Update.
+- Fake notification delivery.
+نسجل أرقام الأداء ونشوف السيستم بيقع فين.
+
+Phase 2 — Database Optimization
+- نضيف Indexes.
+- نحسن Queries.
+- نقلل عدد القراءات.
+- نقارن Execution Time قبل وبعد.
+Phase 3 — Redis
+- ننقل أجزاء مناسبة من عمليات البحث إلى Redis.
+- نجرب Redis Sorted Sets لتحديد الاشتراكات اللي شروطها اتحققت.
+- نقارن الأداء مع Database.
+Phase 4 — Queue & Workers
+- نفصل اكتشاف شروط التنبيه عن معالجة الإشعارات.
+- نبدأ بـ Worker واحد.
+- نزود عدد Workers تدريجياً.
+- نراقب Queue Backlog وProcessing Rate.
+Phase 5 — Stress Testing
+
+نزود الضغط تدريجياً ونختبر:
+- 10K users.
+- 100K users.
+- 500K users.
+- 1M users.
+- 5M users.
+ونشوف كل مرحلة بتوصل لحد فين.
