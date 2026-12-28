@@ -17,6 +17,10 @@ foreach ($t in $tests) {
     $name, $test, $rate = $t
     Write-Host "=== $name ===  dashboard: http://localhost:5665"
 
+    # kill leftover requests from the previous test
+    docker compose restart $App
+    Start-Sleep -Seconds 15
+
     docker compose exec -T $App php artisan benchmark:reset
     if ($LASTEXITCODE -ne 0) { Write-Host "Reset failed, stopping."; exit 1 }
 
@@ -36,3 +40,5 @@ foreach ($t in $tests) {
     Receive-Job $stats | Set-Content "$out/$name.stats.txt"
     Remove-Job $stats
 }
+
+docker run --rm -v "${PWD}:/app" -w /app python:3.12-alpine python report.py
