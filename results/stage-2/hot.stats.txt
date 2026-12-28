@@ -1,0 +1,5 @@
+stock_app cpu=89.92% mem=79.88MiB / 1.5GiB
+stock_phpmyadmin cpu=0.00% mem=64.28MiB / 512MiB
+stock_redis cpu=0.29% mem=6.309MiB / 512MiB
+stock_mysql cpu=0.76% mem=2.32GiB / 3GiB
+awesome_ellis cpu=0.83% mem=13.25MiB / 15.47GiB

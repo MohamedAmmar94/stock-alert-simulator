@@ -1,0 +1,15 @@
+stock_app cpu=9.78% mem=25.21MiB / 1.5GiB
+stock_phpmyadmin cpu=0.00% mem=64.28MiB / 512MiB
+stock_redis cpu=0.27% mem=6.309MiB / 512MiB
+stock_mysql cpu=0.61% mem=2.319GiB / 3GiB
+cranky_hamilton cpu=0.65% mem=11.55MiB / 15.47GiB
+cranky_hamilton cpu=0.55% mem=11.77MiB / 15.47GiB
+stock_app cpu=6.62% mem=39.3MiB / 1.5GiB
+stock_phpmyadmin cpu=0.00% mem=64.28MiB / 512MiB
+stock_redis cpu=0.28% mem=6.617MiB / 512MiB
+stock_mysql cpu=8.22% mem=2.319GiB / 3GiB
+cranky_hamilton cpu=0.54% mem=11.09MiB / 15.47GiB
+stock_app cpu=7.07% mem=35.35MiB / 1.5GiB
+stock_phpmyadmin cpu=0.00% mem=64.28MiB / 512MiB
+stock_redis cpu=0.29% mem=6.559MiB / 512MiB
+stock_mysql cpu=39.89% mem=2.32GiB / 3GiB
