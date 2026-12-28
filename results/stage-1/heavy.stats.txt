@@ -1,0 +1,10 @@
+stock_app cpu=7.98% mem=25.37MiB / 1.5GiB
+stock_phpmyadmin cpu=0.00% mem=66.18MiB / 512MiB
+stock_redis cpu=0.26% mem=6.297MiB / 512MiB
+stock_mysql cpu=0.38% mem=1.939GiB / 3GiB
+festive_babbage cpu=0.36% mem=10.91MiB / 15.47GiB
+festive_babbage cpu=0.58% mem=11.32MiB / 15.47GiB
+stock_app cpu=14.17% mem=40.1MiB / 1.5GiB
+stock_phpmyadmin cpu=0.00% mem=66.18MiB / 512MiB
+stock_redis cpu=0.28% mem=6.309MiB / 512MiB
+stock_mysql cpu=61.34% mem=1.962GiB / 3GiB

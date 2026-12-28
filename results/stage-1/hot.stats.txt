@@ -1,0 +1,5 @@
+stock_app cpu=111.69% mem=88.73MiB / 1.5GiB
+stock_phpmyadmin cpu=0.00% mem=66.18MiB / 512MiB
+stock_redis cpu=0.31% mem=6.543MiB / 512MiB
+stock_mysql cpu=0.36% mem=1.995GiB / 3GiB
+happy_shannon cpu=0.38% mem=13.67MiB / 15.47GiB
