@@ -1,0 +1,53 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/stock-price.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 15m30s max duration (incl. graceful stop):
+              * single: 100 iterations shared among 1 VUs (maxDuration: 15m0s, gracefulStop: 30s)
+
+time="2026-12-29T15:02:13Z" level=warning msg="The test run was short, report generation was skipped (not enough data)"
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 100     119.974055/s
+    checks_succeeded...: 100.00% 100 out of 100
+    checks_failed......: 0.00%   0 out of 100
+
+    ✓ accepted
+
+    HTTP
+    http_req_duration..............: avg=8.14ms med=6.09ms p(95)=6.62ms p(99)=9.22ms max=207.86ms
+      { expected_response:true }...: avg=8.14ms med=6.09ms p(95)=6.62ms p(99)=9.22ms max=207.86ms
+    http_req_failed................: 0.00% 0 out of 100
+    http_reqs......................: 100   119.974055/s
+
+    EXECUTION
+    iteration_duration.............: avg=8.32ms med=6.21ms p(95)=6.95ms p(99)=9.54ms max=213.04ms
+    iterations.....................: 100   119.974055/s
+
+    NETWORK
+    data_received..................: 27 kB 33 kB/s
+    data_sent......................: 22 kB 26 kB/s
+
+
+
+
+running (00m00.8s), 0/1 VUs, 100 complete and 0 interrupted iterations
+single ✓ [ 100% ] 1 VUs  00m00.8s/15m0s  100/100 shared iters
+processing_ms......: avg=8.86ms med=8.53ms p(95)=11.89ms p(99)=13.88ms max=19.86ms
+wait_ms......: avg=2121.01ms med=2117.05ms p(95)=2460.08ms p(99)=2484.99ms max=2487.03ms
+total_ms......: avg=2129.87ms med=2124.20ms p(95)=2468.14ms p(99)=2496.50ms max=2498.80ms
+matched_total......: 500
+done_rps......: 34.3
+jobs_done......: 100
+failed_jobs......: 0

@@ -1,0 +1,17 @@
+stock_worker1 cpu=0.00% mem=36.01MiB / 256MiB
+stock_worker3 cpu=0.00% mem=36.01MiB / 256MiB
+stock_worker2 cpu=0.00% mem=36.01MiB / 256MiB
+stock_worker0 cpu=0.00% mem=36.01MiB / 256MiB
+stock_redis cpu=0.38% mem=5.516MiB / 512MiB
+stock_phpmyadmin cpu=0.01% mem=45.09MiB / 512MiB
+stock_app cpu=2.19% mem=67.55MiB / 1.5GiB
+stock_mysql cpu=0.67% mem=1.496GiB / 3GiB
+beautiful_keldysh cpu=0.66% mem=13.68MiB / 15.47GiB
+stock_worker1 cpu=0.00% mem=36.02MiB / 256MiB
+stock_worker3 cpu=0.00% mem=36.59MiB / 256MiB
+stock_worker2 cpu=0.10% mem=36.03MiB / 256MiB
+stock_worker0 cpu=0.11% mem=36.02MiB / 256MiB
+stock_redis cpu=0.35% mem=5.516MiB / 512MiB
+stock_phpmyadmin cpu=0.01% mem=45.09MiB / 512MiB
+stock_app cpu=0.46% mem=72.2MiB / 1.5GiB
+stock_mysql cpu=4.19% mem=1.5GiB / 3GiB

@@ -21,7 +21,7 @@ def parse(folder, name):
     f = folder / f"{name}.txt"
     if not f.exists(): return None
     t, r = read(f), {}
-    for key, metric in (("http", "http_req_duration"), ("proc", "processing_ms")):
+    for key, metric in (("http", "http_req_duration"), ("proc", "processing_ms"), ("wait", "wait_ms"), ("e2e", "total_ms")):
         line = re.search(rf"^\s*{metric}\.*:\s*(avg=.*)$", t, re.M)
         vals = dict(re.findall(r"(avg|med|max|p\(95\)|p\(99\))=(\S+)", line[1])) if line else {}
         for k, v in vals.items(): r[f"{key}_{k}"] = ms(v)
@@ -32,6 +32,12 @@ def parse(folder, name):
         r[key] = m[1] if m else "0"
     secs = ms(r["secs"].replace("m", "m", 1)) or 0
     r["ok_rps"] = int(r["reqs"]) * (1 - float(r["fail"]) / 100) / (secs / 1000) if secs else 0
+    done = re.search(r"done_rps\.*:\s*([\d.]+)", t)
+    if done:  # queued stage: throughput = jobs finished, not requests accepted
+        r["ok_rps"] = float(done[1])
+    else:  # synchronous stage: the user gets the answer after the commit
+        for k in ("med", "p(95)", "p(99)"):
+            if f"http_{k}" in r: r[f"e2e_{k}"] = r[f"http_{k}"]
     s = folder / f"{name}.stats.txt"
     if s.exists():
         for cont, key in (("stock_app", "app"), ("stock_mysql", "db")):
@@ -72,6 +78,8 @@ print("ok:", ", ".join(data))
 START, END = "<!-- bench:start -->", "<!-- bench:end -->"
 summary = [START, "## ملخص النتائج (بيتولد بـ report.py)"]
 for title, key, show in (
+    ("وصول الإشعار من أول استقبال السعر (p95)", "e2e_p(95)", fmt),
+    ("الانتظار في الطابور (p95)", "wait_p(95)", fmt),
     ("زمن السيرفس (proc median)", "proc_med", fmt),
     ("زمن المستخدم (http p95)", "http_p(95)", fmt),
     ("requests ناجحة في الثانية", "ok_rps", lambda v: f"{v:.1f}"),

@@ -1,0 +1,36 @@
+# Docker Compose بيدمج الملف ده تلقائي مع docker-compose.yml
+x-worker: &worker
+  image: stock-alert-simulator-app
+  pull_policy: never
+  working_dir: /var/www/html
+  user: www-data
+  volumes:
+    - ./src:/var/www/html
+  cpus: 0.5
+  mem_limit: 256m
+  depends_on:
+    - mysql
+    - redis
+  restart: unless-stopped
+
+services:
+  redis:
+    # noeviction: الطابور ممنوع Redis يمسح منه حاجة لو الذاكرة اتملت
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "384mb", "--maxmemory-policy", "noeviction"]
+
+  worker0:
+    <<: *worker
+    container_name: stock_worker0
+    command: php artisan queue:work redis --queue=prices-0 --tries=1
+  worker1:
+    <<: *worker
+    container_name: stock_worker1
+    command: php artisan queue:work redis --queue=prices-1 --tries=1
+  worker2:
+    <<: *worker
+    container_name: stock_worker2
+    command: php artisan queue:work redis --queue=prices-2 --tries=1
+  worker3:
+    <<: *worker
+    container_name: stock_worker3
+    command: php artisan queue:work redis --queue=prices-3 --tries=1
