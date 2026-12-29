@@ -1,0 +1,57 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/stock-price.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 15m30s max duration (incl. graceful stop):
+              * hot: 10 iterations shared among 10 VUs (maxDuration: 15m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 07/10 VUs, 3 complete and 0 interrupted iterations
+hot    [  30% ] 10 VUs  00m01.0s/15m0s  03/10 shared iters
+
+running (00m02.0s), 03/10 VUs, 7 complete and 0 interrupted iterations
+hot    [  70% ] 10 VUs  00m02.0s/15m0s  07/10 shared iters
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 10      3.877949/s
+    checks_succeeded...: 100.00% 10 out of 10
+    checks_failed......: 0.00%   0 out of 10
+
+    ✓ accepted
+
+    CUSTOM
+    matched_total..................: 57000  22104.308533/s
+    processing_ms..................: avg=712.97ms  med=696.09ms  p(95)=1266.08ms p(99)=1344.11ms max=1363.62ms
+
+    HTTP
+    http_req_duration..............: avg=1531.63ms med=1516.64ms p(95)=2480.39ms p(99)=2556.13ms max=2575.07ms
+      { expected_response:true }...: avg=1531.63ms med=1516.64ms p(95)=2480.39ms p(99)=2556.13ms max=2575.07ms
+    http_req_failed................: 0.00%  0 out of 10
+    http_reqs......................: 10     3.877949/s
+
+    EXECUTION
+    iteration_duration.............: avg=1533.95ms med=1518.32ms p(95)=2483.44ms p(99)=2559.04ms max=2577.94ms
+    iterations.....................: 10     3.877949/s
+    vus............................: 3      min=3          max=7 
+    vus_max........................: 10     min=10         max=10
+
+    NETWORK
+    data_received..................: 3.8 kB 1.5 kB/s
+    data_sent......................: 2.2 kB 849 B/s
+
+
+
+
+running (00m02.6s), 00/10 VUs, 10 complete and 0 interrupted iterations
+hot  ✓ [ 100% ] 10 VUs  00m02.6s/15m0s  10/10 shared iters

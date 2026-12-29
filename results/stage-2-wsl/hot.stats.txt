@@ -1,0 +1,9 @@
+stock_phpmyadmin cpu=0.01% mem=15.07MiB / 512MiB
+stock_app cpu=1.37% mem=64.57MiB / 1.5GiB
+stock_redis cpu=0.32% mem=6.531MiB / 512MiB
+stock_mysql cpu=59.22% mem=1.245GiB / 3GiB
+festive_golick cpu=0.53% mem=14.03MiB / 15.47GiB
+stock_phpmyadmin cpu=0.00% mem=15.07MiB / 512MiB
+stock_redis cpu=0.30% mem=6.531MiB / 512MiB
+stock_mysql cpu=0.54% mem=1.248GiB / 3GiB
+stock_app cpu=0.02% mem=12.23MiB / 1.5GiB

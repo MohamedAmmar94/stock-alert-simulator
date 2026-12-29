@@ -1,0 +1,5 @@
+stock_phpmyadmin cpu=0.00% mem=15.07MiB / 512MiB
+stock_app cpu=26.22% mem=36.79MiB / 1.5GiB
+stock_redis cpu=3.11% mem=6.504MiB / 512MiB
+stock_mysql cpu=19.10% mem=1.152GiB / 3GiB
+reverent_feynman cpu=4.76% mem=12.5MiB / 15.47GiB

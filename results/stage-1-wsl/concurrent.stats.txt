@@ -1,0 +1,10 @@
+stock_phpmyadmin cpu=0.00% mem=15.05MiB / 512MiB
+stock_app cpu=201.61% mem=52.4MiB / 1.5GiB
+stock_redis cpu=0.30% mem=6.301MiB / 512MiB
+stock_mysql cpu=103.16% mem=1.584GiB / 3GiB
+wizardly_dijkstra cpu=21.20% mem=26.44MiB / 15.47GiB
+wizardly_dijkstra cpu=1.26% mem=28.91MiB / 15.47GiB
+stock_phpmyadmin cpu=0.00% mem=15.05MiB / 512MiB
+stock_app cpu=16.64% mem=140.2MiB / 1.5GiB
+stock_redis cpu=0.34% mem=6.551MiB / 512MiB
+stock_mysql cpu=8.95% mem=1.583GiB / 3GiB

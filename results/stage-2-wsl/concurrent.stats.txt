@@ -1,0 +1,10 @@
+stock_phpmyadmin cpu=0.00% mem=15.07MiB / 512MiB
+stock_app cpu=155.57% mem=47.52MiB / 1.5GiB
+stock_redis cpu=3.26% mem=6.648MiB / 512MiB
+stock_mysql cpu=31.10% mem=1.23GiB / 3GiB
+cranky_perlman cpu=18.74% mem=25.77MiB / 15.47GiB
+cranky_perlman cpu=0.90% mem=28MiB / 15.47GiB
+stock_phpmyadmin cpu=0.00% mem=15.07MiB / 512MiB
+stock_app cpu=18.01% mem=103.5MiB / 1.5GiB
+stock_redis cpu=0.29% mem=6.281MiB / 512MiB
+stock_mysql cpu=8.76% mem=1.274GiB / 3GiB

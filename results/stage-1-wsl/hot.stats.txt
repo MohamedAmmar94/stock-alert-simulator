@@ -1,0 +1,9 @@
+stock_phpmyadmin cpu=0.00% mem=15.05MiB / 512MiB
+stock_app cpu=18.25% mem=75.95MiB / 1.5GiB
+stock_redis cpu=0.29% mem=6.551MiB / 512MiB
+stock_mysql cpu=42.52% mem=1.557GiB / 3GiB
+infallible_jang cpu=0.57% mem=13.93MiB / 15.47GiB
+stock_phpmyadmin cpu=0.01% mem=15.05MiB / 512MiB
+stock_redis cpu=0.31% mem=6.301MiB / 512MiB
+stock_mysql cpu=0.73% mem=1.563GiB / 3GiB
+stock_app cpu=0.60% mem=12.26MiB / 1.5GiB

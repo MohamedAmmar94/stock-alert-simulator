@@ -1,30 +1,34 @@
 #!/usr/bin/env bash
-# الاستخدام: ./run-all.sh stage-0
+# Usage: bash run-all.sh stage-2-wsl
 set -euo pipefail
-export MSYS_NO_PATHCONV=1   # عشان Git Bash على Windows
 
-STAGE=${1:?usage: ./run-all.sh stage-0}
-APP=${APP:-app}             # اسم خدمة Laravel في docker-compose
+STAGE=${1:?usage: bash run-all.sh <stage>}
+APP=${APP:-app}
 OUT=results/$STAGE
 mkdir -p "$OUT"
 
-run() {   # run <name> <TEST> [RATE]
-  echo "=== $1 ==="
+for t in "single single 50" "heavy heavy 50" "hot hot 50" "concurrent concurrent 50" \
+         "rate-50 rate 50" "rate-100 rate 100" "rate-200 rate 200"; do
+  read -r name test rate <<< "$t"
+  echo "=== $name ===  dashboard: http://localhost:5665"
+
+  docker compose restart "$APP"
+  sleep 15
   docker compose exec -T "$APP" php artisan benchmark:reset
 
-  ( while true; do docker stats --no-stream --format '{{.Name}} cpu={{.CPUPerc}} mem={{.MemUsage}}'; sleep 2; done ) > "$OUT/$1.stats.txt" &
-  local stats=$!
+  ( while true; do
+      docker stats --no-stream --format '{{.Name}} cpu={{.CPUPerc}} mem={{.MemUsage}}'
+      sleep 2
+    done ) > "$OUT/$name.stats.txt" &
+  stats=$!
 
-  docker run --rm -i --add-host=host.docker.internal:host-gateway -v "$(pwd)/k6:/scripts" \
-    grafana/k6 run -e TEST="$2" -e RATE="${3:-50}" /scripts/stock-price.js 2>&1 | tee "$OUT/$1.txt"
+  docker run --rm -i --user "$(id -u):$(id -g)" --add-host=host.docker.internal:host-gateway \
+    -p 5665:5665 -v "$PWD/k6:/scripts" -v "$PWD/$OUT:/results" \
+    -e K6_WEB_DASHBOARD=true -e K6_WEB_DASHBOARD_PERIOD=1s \
+    -e "K6_WEB_DASHBOARD_EXPORT=/results/$name.html" \
+    grafana/k6 run -e TEST="$test" -e RATE="$rate" /scripts/stock-price.js 2>&1 | tee "$OUT/$name.txt"
 
   kill "$stats" 2>/dev/null || true
-}
+done
 
-run single single
-run heavy heavy
-run hot hot
-run concurrent concurrent
-run rate-50 rate 50
-run rate-100 rate 100
-run rate-200 rate 200
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/app" -w /app python:3.12-alpine python report.py

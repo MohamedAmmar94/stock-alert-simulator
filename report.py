@@ -67,3 +67,27 @@ for t in TESTS:
     if rows: doc += ["", f"## {t}", "", table(rows, "stage")]
 Path("BENCHMARKS.md").write_text("\n".join(doc) + "\n", encoding="utf-8")
 print("ok:", ", ".join(data))
+
+# Summary of all stages inside readme.md, between two markers
+START, END = "<!-- bench:start -->", "<!-- bench:end -->"
+summary = [START, "## ملخص النتائج (بيتولد بـ report.py)"]
+for title, key, show in (
+    ("زمن السيرفس (proc median)", "proc_med", fmt),
+    ("زمن المستخدم (http p95)", "http_p(95)", fmt),
+    ("requests ناجحة في الثانية", "ok_rps", lambda v: f"{v:.1f}"),
+    ("نسبة الفشل %", "fail", str),
+):
+    summary += ["", f"### {title}", "", "| stage | " + " | ".join(TESTS) + " |", "|" + "---|" * (len(TESTS) + 1)]
+    for name, d in data.items():
+        summary.append(f"| {name} | " + " | ".join(show(d[t][key]) if d[t] and key in d[t] else "-" for t in TESTS) + " |")
+summary.append(END)
+
+readme = Path("readme.md")
+text = readme.read_text(encoding="utf-8") if readme.exists() else ""
+block = "\n".join(summary)
+if START in text and END in text:
+    text = text.split(START)[0] + block + text.split(END)[1]
+else:
+    text = text.rstrip() + "\n\n" + block + "\n"
+readme.write_text(text, encoding="utf-8")
+print("readme.md updated")

@@ -1,0 +1,5 @@
+stock_phpmyadmin cpu=0.00% mem=15.05MiB / 512MiB
+stock_app cpu=31.99% mem=43.26MiB / 1.5GiB
+stock_redis cpu=0.28% mem=6.297MiB / 512MiB
+stock_mysql cpu=47.12% mem=1.453GiB / 3GiB
+vigilant_hamilton cpu=5.44% mem=13.99MiB / 15.47GiB
