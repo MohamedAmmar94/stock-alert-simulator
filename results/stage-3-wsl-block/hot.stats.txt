@@ -1,0 +1,14 @@
+stock_worker3 cpu=1.22% mem=36.11MiB / 256MiB
+stock_worker1 cpu=0.01% mem=35.49MiB / 256MiB
+stock_worker0 cpu=0.00% mem=35.49MiB / 256MiB
+stock_worker2 cpu=0.00% mem=35.5MiB / 256MiB
+stock_phpmyadmin cpu=0.00% mem=15.04MiB / 512MiB
+stock_app cpu=1.36% mem=68.27MiB / 1.5GiB
+stock_redis cpu=3.14% mem=5.645MiB / 512MiB
+stock_mysql cpu=88.61% mem=1.397GiB / 3GiB
+shopify-frontend cpu=1.32% mem=941.5MiB / 15.47GiB
+shopify-phpmyadmin cpu=0.01% mem=15.08MiB / 15.47GiB
+shopify-backend cpu=8.42% mem=126.2MiB / 15.47GiB
+shopify-redis cpu=0.26% mem=5.375MiB / 15.47GiB
+shopify-mysql cpu=0.23% mem=446.1MiB / 15.47GiB
+flamboyant_booth cpu=0.39% mem=13.38MiB / 15.47GiB

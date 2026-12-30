@@ -1,0 +1,69 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/stock-price.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 15m30s max duration (incl. graceful stop):
+              * concurrent: 1000 iterations shared among 50 VUs (maxDuration: 15m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 50/50 VUs, 275 complete and 0 interrupted iterations
+concurrent   [  28% ] 50 VUs  00m01.0s/15m0s  0275/1000 shared iters
+
+running (00m02.0s), 50/50 VUs, 719 complete and 0 interrupted iterations
+concurrent   [  72% ] 50 VUs  00m02.0s/15m0s  0719/1000 shared iters
+
+running (00m03.0s), 38/50 VUs, 962 complete and 0 interrupted iterations
+concurrent   [  96% ] 50 VUs  00m03.0s/15m0s  0962/1000 shared iters
+
+running (00m04.0s), 30/50 VUs, 970 complete and 0 interrupted iterations
+concurrent   [  97% ] 50 VUs  00m04.0s/15m0s  0970/1000 shared iters
+
+running (00m05.0s), 14/50 VUs, 986 complete and 0 interrupted iterations
+concurrent   [  99% ] 50 VUs  00m05.0s/15m0s  0986/1000 shared iters
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1000    182.103727/s
+    checks_succeeded...: 100.00% 1000 out of 1000
+    checks_failed......: 0.00%   0 out of 1000
+
+    ✓ accepted
+
+    HTTP
+    http_req_duration..............: avg=205.82ms med=6.58ms p(95)=494.12ms p(99)=4461.50ms max=5466.93ms
+      { expected_response:true }...: avg=205.82ms med=6.58ms p(95)=494.12ms p(99)=4461.50ms max=5466.93ms
+    http_req_failed................: 0.00%  0 out of 1000
+    http_reqs......................: 1000   182.103727/s
+
+    EXECUTION
+    iteration_duration.............: avg=206.44ms med=6.72ms p(95)=497.75ms p(99)=4474.30ms max=5482.54ms
+    iterations.....................: 1000   182.103727/s
+    vus............................: 14     min=14        max=50
+    vus_max........................: 50     min=50        max=50
+
+    NETWORK
+    data_received..................: 271 kB 49 kB/s
+    data_sent......................: 219 kB 40 kB/s
+
+
+
+
+running (00m05.5s), 00/50 VUs, 1000 complete and 0 interrupted iterations
+concurrent ✓ [ 100% ] 50 VUs  00m05.5s/15m0s  1000/1000 shared iters
+processing_ms......: avg=11.65ms med=10.57ms p(95)=14.74ms p(99)=28.00ms max=190.73ms
+wait_ms......: avg=1658.43ms med=1727.46ms p(95)=3008.24ms p(99)=3167.87ms max=3245.31ms
+total_ms......: avg=1670.07ms med=1736.18ms p(95)=3021.40ms p(99)=3178.35ms max=3255.12ms
+matched_total......: 5000
+done_rps......: 177.1
+jobs_done......: 1000
+failed_jobs......: 0

@@ -80,6 +80,7 @@ CPU: ____ | RAM: ____ | حدود Docker: ____ | web server: ____ | MySQL: ____ |
 | stage-2 | 1.46s | 3.37s | 4.57s | 2.85s | 40.32s | 60.00s | 60.00s |
 | stage-2-wsl | 12ms | 270ms | 3.22s | 966ms | 17ms | 17ms | 205ms |
 | stage-3-wsl | 2.47s | 4.10s | 3.02s | 4.67s | 2.86s | 2.84s | 6.42s |
+| stage-3-wsl-block | 37ms | 1.87s | 856ms | 3.02s | 16ms | 27ms | 4.65s |
 
 ### الانتظار في الطابور (p95)
 
@@ -91,6 +92,7 @@ CPU: ____ | RAM: ____ | حدود Docker: ____ | web server: ____ | MySQL: ____ |
 | stage-2 | - | - | - | - | - | - | - |
 | stage-2-wsl | - | - | - | - | - | - | - |
 | stage-3-wsl | 2.46s | 3.93s | 2.85s | 4.65s | 2.85s | 2.83s | 6.41s |
+| stage-3-wsl-block | 26ms | 1.70s | 696ms | 3.01s | 3ms | 12ms | 4.64s |
 
 ### زمن السيرفس (proc median)
 
@@ -102,6 +104,7 @@ CPU: ____ | RAM: ____ | حدود Docker: ____ | web server: ____ | MySQL: ____ |
 | stage-2 | 9ms | 183ms | 636ms | 92ms | 392ms | 364ms | 308ms |
 | stage-2-wsl | 7ms | 150ms | 291ms | 12ms | 7ms | 7ms | 7ms |
 | stage-3-wsl | 9ms | 200ms | 182ms | 11ms | 9ms | 9ms | 10ms |
+| stage-3-wsl-block | 11ms | 175ms | 160ms | 11ms | 6ms | 6ms | 10ms |
 
 ### زمن المستخدم (http p95)
 
@@ -113,6 +116,7 @@ CPU: ____ | RAM: ____ | حدود Docker: ____ | web server: ____ | MySQL: ____ |
 | stage-2 | 1.46s | 3.37s | 4.57s | 2.85s | 40.32s | 60.00s | 60.00s |
 | stage-2-wsl | 12ms | 270ms | 3.22s | 966ms | 17ms | 17ms | 205ms |
 | stage-3-wsl | 7ms | 118ms | 2.61s | 614ms | 9ms | 8ms | 10ms |
+| stage-3-wsl-block | 7ms | 106ms | 2.67s | 494ms | 8ms | 7ms | 7ms |
 
 ### requests ناجحة في الثانية
 
@@ -124,6 +128,7 @@ CPU: ____ | RAM: ____ | حدود Docker: ____ | web server: ____ | MySQL: ____ |
 | stage-2 | 3.4 | 1.0 | 2.2 | 29.5 | 17.3 | 13.9 | 19.6 |
 | stage-2-wsl | 76.9 | 5.3 | 3.0 | 166.7 | 50.0 | 100.0 | 138.3 |
 | stage-3-wsl | 34.3 | 2.4 | 2.5 | 125.6 | 48.5 | 95.7 | 181.2 |
+| stage-3-wsl-block | 155.5 | 5.1 | 3.7 | 177.1 | 50.2 | 100.4 | 186.2 |
 
 ### نسبة الفشل %
 
@@ -135,4 +140,5 @@ CPU: ____ | RAM: ____ | حدود Docker: ____ | web server: ____ | MySQL: ____ |
 | stage-2 | 0.00 | 0.00 | 0.00 | 0.00 | 26.03 | 39.72 | 35.39 |
 | stage-2-wsl | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 4.42 |
 | stage-3-wsl | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| stage-3-wsl-block | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 <!-- bench:end -->

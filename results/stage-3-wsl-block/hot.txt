@@ -1,0 +1,60 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/stock-price.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 15m30s max duration (incl. graceful stop):
+              * hot: 10 iterations shared among 10 VUs (maxDuration: 15m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 04/10 VUs, 6 complete and 0 interrupted iterations
+hot    [  60% ] 10 VUs  00m01.0s/15m0s  06/10 shared iters
+
+running (00m02.0s), 02/10 VUs, 8 complete and 0 interrupted iterations
+hot    [  80% ] 10 VUs  00m02.0s/15m0s  08/10 shared iters
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 10      3.739372/s
+    checks_succeeded...: 100.00% 10 out of 10
+    checks_failed......: 0.00%   0 out of 10
+
+    ✓ accepted
+
+    HTTP
+    http_req_duration..............: avg=1115.97ms med=514.12ms p(95)=2671.22ms p(99)=2671.27ms max=2671.29ms
+      { expected_response:true }...: avg=1115.97ms med=514.12ms p(95)=2671.22ms p(99)=2671.27ms max=2671.29ms
+    http_req_failed................: 0.00%  0 out of 10
+    http_reqs......................: 10     3.739372/s
+
+    EXECUTION
+    iteration_duration.............: avg=1118.27ms med=516.28ms p(95)=2673.98ms p(99)=2674.02ms max=2674.03ms
+    iterations.....................: 10     3.739372/s
+    vus............................: 2      min=2       max=4 
+    vus_max........................: 10     min=10      max=10
+
+    NETWORK
+    data_received..................: 2.7 kB 1.0 kB/s
+    data_sent......................: 2.2 kB 819 B/s
+
+
+
+
+running (00m02.7s), 00/10 VUs, 10 complete and 0 interrupted iterations
+hot  ✓ [ 100% ] 10 VUs  00m02.7s/15m0s  10/10 shared iters
+processing_ms......: avg=163.68ms med=160.29ms p(95)=210.18ms p(99)=210.18ms max=210.18ms
+wait_ms......: avg=257.40ms med=162.61ms p(95)=695.96ms p(99)=695.96ms max=695.96ms
+total_ms......: avg=421.08ms med=325.23ms p(95)=856.26ms p(99)=856.26ms max=856.26ms
+matched_total......: 57000
+done_rps......: 3.7
+jobs_done......: 10
+failed_jobs......: 0
