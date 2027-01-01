@@ -17,6 +17,7 @@ for t in "single single 50" "heavy heavy 50" "hot hot 50" "concurrent concurrent
   docker compose restart app
   sleep 15
   art benchmark:queue clear
+  art benchmark:warm --triggered   # لازم قبل reset
   art benchmark:reset
   docker compose start $WORKERS
   sleep 3

@@ -1,0 +1,8 @@
+stock_worker3 cpu=3.33% mem=36.45MiB / 256MiB
+stock_worker1 cpu=3.38% mem=36.14MiB / 256MiB
+stock_worker0 cpu=2.98% mem=36.39MiB / 256MiB
+stock_worker2 cpu=3.13% mem=36.14MiB / 256MiB
+stock_phpmyadmin cpu=0.01% mem=15.06MiB / 512MiB
+stock_app cpu=11.08% mem=47.74MiB / 1.5GiB
+stock_redis cpu=3.04% mem=225.7MiB / 512MiB
+stock_mysql cpu=18.72% mem=1.303GiB / 3GiB

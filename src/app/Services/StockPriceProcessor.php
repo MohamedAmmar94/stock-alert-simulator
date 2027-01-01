@@ -5,81 +5,62 @@ use Illuminate\Support\Facades\DB;
 
 class StockPriceProcessor
 {
+    public function __construct(private RedisAlertStore $store)
+    {}
     public function process(string $symbol, float $change, int $chunkSize = 1000): ?array
     {
         $startedAt = hrtime(true);
 
-        $result = DB::transaction(function () use ($symbol, $change) {
-            $stock = DB::table('stocks')
-                ->where('symbol', $symbol)
-                ->lockForUpdate()
-                ->first();
-
-            if (! $stock) {
-                return null;
-            }
-
-            $oldPrice = (float) $stock->current_price;
-            $newPrice = round($oldPrice + $change, 4);
-
-            if ($newPrice <= 0) {
-                throw new \InvalidArgumentException('New price must be greater than zero.');
-            }
-
-            // بالـ microseconds: القيمة دي بتميّز الصفوف اللي التحديث ده بالذات علّمها
-            $now     = now()->format('Y-m-d H:i:s.u');
-            $matched = 0;
-
-            if ($newPrice !== $oldPrice) {
-                $goingUp  = $newPrice > $oldPrice;
-                $operator = $goingUp ? 'greater_than' : 'less_than';
-
-                // 1) علّم كل المطابقين مرة واحدة
-                $matched = DB::table('subscriptions')
-                    ->where('stock_id', $stock->id)
-                    ->where('operator', $operator)
-                    ->whereNull('triggered_at')
-                    ->where('target_price', $goingUp ? '>=' : '<=', $oldPrice)
-                    ->where('target_price', $goingUp ? '<' : '>', $newPrice)
-                    ->update(['triggered_at' => $now, 'updated_at' => $now]);
-
-                // 2) اعمل الإشعارات من نفس الصفوف، من غير ما الداتا تعدّي على PHP
-                if ($matched > 0) {
-                    DB::table('fake_notifications')->insertUsing(
-                        [
-                            'subscription_id', 'user_id', 'stock_id',
-                            'triggered_price', 'delivered_at', 'created_at', 'updated_at',
-                        ],
-                        DB::table('subscriptions')
-                            ->select('id', 'user_id', 'stock_id')
-                            ->selectRaw('?, ?, ?, ?', [$newPrice, $now, $now, $now])
-                            ->where('stock_id', $stock->id)
-                            ->where('operator', $operator)
-                            ->where('triggered_at', $now)
-                    );
-                }
-            }
-
-            DB::table('stocks')
-                ->where('id', $stock->id)
-                ->update(['current_price' => $newPrice, 'updated_at' => $now]);
-
-            return [
-                'symbol'                => $symbol,
-                'old_price'             => $oldPrice,
-                'new_price'             => $newPrice,
-                'matched_subscriptions' => $matched,
-                'fake_notifications'    => $matched,
-            ];
-        }, 3);
-
-        if ($result === null) {
+        $stockId = $this->store->stockId($symbol);
+        $old     = $stockId === null ? null : $this->store->price($stockId);
+        if ($old === null) {
             return null;
         }
 
-        $result['processing_ms'] = round((hrtime(true) - $startedAt) / 1_000_000, 2);
+        $new = round($old + $change, 4);
+        if ($new <= 0) {
+            throw new \InvalidArgumentException('New price must be greater than zero.');
+        }
 
-        return $result;
+        // 2) المطابقة
+        $side = $new > $old ? 'above' : 'below';
+        $ids  = $this->store->matching($stockId, $side, $old, $new);
+
+        // 3) MySQL الأول
+        $matched = DB::transaction(function () use ($stockId, $new, $ids) {
+            $now     = now()->format('Y-m-d H:i:s.u');
+            $matched = 0;
+
+            foreach (array_chunk($ids, 5000) as $chunk) {
+                $matched += DB::table('subscriptions')
+                    ->whereIn('id', $chunk)
+                    ->whereNull('triggered_at')
+                    ->update(['triggered_at' => $now, 'updated_at' => $now]);
+
+                DB::table('fake_notifications')->insertUsing(
+                    ['subscription_id', 'user_id', 'stock_id', 'triggered_price', 'delivered_at', 'created_at', 'updated_at'],
+                    DB::table('subscriptions')
+                        ->select('id', 'user_id', 'stock_id')
+                        ->selectRaw('?, ?, ?, ?', [$new, $now, $now, $now])
+                        ->whereIn('id', $chunk)
+                        ->where('triggered_at', $now)
+                );
+            }
+
+            DB::table('stocks')->where('id', $stockId)
+                ->update(['current_price' => $new, 'updated_at' => $now]);
+
+            return $matched;
+        }, 3);
+
+        // 4) بعد الـ commit بس نعدّل Redis، فلو حصل error قبلها مفيش حاجة تضيع
+        $this->store->remove($stockId, $side, $ids);
+        $this->store->setPrice($stockId, $new);
+
+        return [
+            'matched_subscriptions' => $matched,
+            'processing_ms'         => round((hrtime(true) - $startedAt) / 1_000_000, 2),
+        ];
     }
     // public function process(
     //     string $symbol,

@@ -58,7 +58,7 @@ def table(rows, first):
             num("app_cpu"), num("db_cpu"), num("app_mem"), num("db_mem")]) + " |")
     return "\n".join(out)
 
-stages = sorted((p for p in Path("results").glob("stage-*") if p.is_dir()), key=lambda p: int(p.name.split("-")[1]))
+stages = sorted((p for p in Path("results").glob("stage-*") if p.is_dir()), key=lambda p: (int(re.search(r"\d+", p.name)[0]), p.name))
 data = {s.name: {t: parse(s, t) for t in TESTS} for s in stages}
 
 for s in stages:

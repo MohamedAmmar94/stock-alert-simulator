@@ -16,7 +16,17 @@ x-worker: &worker
 services:
   redis:
     # noeviction: الطابور ممنوع Redis يمسح منه حاجة لو الذاكرة اتملت
-    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "384mb", "--maxmemory-policy", "noeviction"]
+    command:
+      [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--maxmemory",
+        "1536mb",
+        "--maxmemory-policy",
+        "noeviction",
+      ]
+    mem_limit: 2g
 
   worker0:
     <<: *worker
